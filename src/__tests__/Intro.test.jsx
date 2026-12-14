@@ -1,16 +1,17 @@
 import { describe, it, expect } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, act } from '@testing-library/react';
 import React from 'react';
 import Intro from '../components/Intro';
 import { ThemeProvider } from '../context';
 
 describe('Intro Component', () => {
-  it('renders developer name, hero heading, and status badge', () => {
+  it('renders developer name, hero heading, and status badge', async () => {
     const { container } = render(
       <ThemeProvider>
         <Intro />
       </ThemeProvider>
     );
+    await act(async () => {});
 
     expect(screen.getByText('Hello, my name is')).toBeInTheDocument();
     expect(screen.getByText('Parth')).toBeInTheDocument();

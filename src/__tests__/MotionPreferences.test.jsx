@@ -29,21 +29,23 @@ describe('Motion preferences', () => {
     expect(removeEventListener).toHaveBeenCalledWith('change', listener);
   });
 
-  it('shows a complete hero role and final counters with reduced motion', () => {
+  it('shows a complete hero role and final counters with reduced motion', async () => {
     vi.spyOn(window, 'matchMedia').mockImplementation((query) => ({
       matches: query === '(prefers-reduced-motion: reduce)',
       addEventListener: vi.fn(),
       removeEventListener: vi.fn(),
     }));
     const { container } = render(<ThemeProvider><Intro /></ThemeProvider>);
+    await act(async () => {});
     expect(screen.getByText('Software Developer')).toBeInTheDocument();
     expect(screen.getByText('100%')).toBeInTheDocument();
     expect(screen.getByText('5+')).toBeInTheDocument();
     expect(container.querySelector('[data-avatar-status]')).not.toHaveClass('animate-pulse');
   });
 
-  it('keeps the LCP description visible without a motion entrance and prioritizes the avatar', () => {
+  it('keeps the LCP description visible without a motion entrance and prioritizes the avatar', async () => {
     render(<ThemeProvider><Intro /></ThemeProvider>);
+    await act(async () => {});
     const description = screen.getByText(/Result-driven Azure/);
     expect(description.tagName).toBe('P');
     expect(description.style.opacity).toBe('');

@@ -26,11 +26,17 @@ class IntersectionObserverMock {
   }
   observe(target) {
     if (this.callback) {
-      this.callback([{ isIntersecting: true, target, intersectionRatio: 1 }]);
+      queueMicrotask(() => {
+        if (!this._disconnected) {
+          this.callback([{ isIntersecting: true, target, intersectionRatio: 1 }], this);
+        }
+      });
     }
   }
   unobserve() {}
-  disconnect() {}
+  disconnect() {
+    this._disconnected = true;
+  }
 }
 
 Object.defineProperty(window, 'IntersectionObserver', {
