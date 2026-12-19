@@ -3,6 +3,12 @@
   publish = "dist"
 
 [[redirects]]
+  from = "https://parthsportfolio.netlify.app/*"
+  to = "https://parthdarji.is-a.dev/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200

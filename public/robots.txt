@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://parthsportfolio.netlify.app/sitemap.xml
+Sitemap: https://parthdarji.is-a.dev/sitemap.xml
