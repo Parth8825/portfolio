@@ -5,7 +5,7 @@
 [![Tailwind CSS v4](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=flat-square&logo=tailwindcss)](https://tailwindcss.com/)
 [![Vitest](https://img.shields.io/badge/Vitest-48_tests_passing-6E9F18?style=flat-square&logo=vitest)](https://vitest.dev/)
 
-Production site: **[parthsportfolio.netlify.app](https://parthsportfolio.netlify.app/)**
+Production site: **[parthdarji.is-a.dev](https://parthdarji.is-a.dev/)**
 
 A responsive developer portfolio for **Parth Darji**, a Software Developer and Full-Stack Engineer specializing in C#, ASP.NET Core, Microsoft Azure, SQL Server, and React.
 
